@@ -19,6 +19,8 @@ import shutil
 import sys
 from pathlib import Path
 
+__version__ = "1.1.0"
+
 
 def extract_stock_vf(text):
     """Pull the untouched stock V/F curve out of the [Defaults] section."""
@@ -41,6 +43,7 @@ def block(name, core, mem, vf):
 def parse_args(argv=None):
     p = argparse.ArgumentParser(
         description="Reset MSI Afterburner profile to stock + safe OC")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--profile", required=True,
                    help="Path to the Afterburner .cfg profile")
     p.add_argument("--core-mhz", type=int, default=50,
